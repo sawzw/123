@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Happy Birthday Chen Yong Lyng</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 48px;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 2px 2px 6px #ff3f70;
+        }
+
+        .cake {
+            font-size: 100px;
+            margin: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .letter {
+            width: 75%;
+            margin: 20px auto;
+            background: rgba(255, 192, 203, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #fff0f5;
+            text-align: left;
+            max-width: 700px;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+        }
+
+        .timer {
+            font-size: 22px;
+            margin: 25px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px 25px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .wishes {
+            margin: 30px;
+            font-size: 18px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6f91;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-800px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Typing animation */
+        .typing {
+            border-right: .15em solid #fff0f5;
+            white-space: pre-wrap;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Birthday Chen Yong Lyng</h1>
+
+    <div class="cake">🎂</div>
+
+    <div class="letter" id="myLetter">
+        <p class="typing" id="letterText"></p>
+    </div>
+
+    <div class="timer">
+        <strong>She has been in this world for:</strong>
+        <div id="ageTimer"></div>
+    </div>
+
+    <div class="wishes">
+        <p>✨ I wish you happiness every single day.</p>
+        <p>✨ I wish you success in school and everything you do.</p>
+        <p>✨ I wish you good health and bright smiles always.</p>
+        <p>✨ I wish we can create many more beautiful memories together.</p>
+    </div>
+
+    <script>
+        // Age Timer
+        var birthDate = new Date("2011-02-10T00:00:00");
+
+        function updateAge() {
+            var now = new Date();
+            var diff = now - birthDate;
+
+            var seconds = Math.floor(diff / 1000);
+            var minutes = Math.floor(seconds / 60);
+            var hours = Math.floor(minutes / 60);
+            var days = Math.floor(hours / 24);
+            var years = Math.floor(days / 365.25);
+
+            days = days % 365;
+            hours = hours % 24;
+            minutes = minutes % 60;
+            seconds = seconds % 60;
+
+            document.getElementById("ageTimer").innerHTML =
+                years + " Years " +
+                days + " Days " +
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds";
+        }
+
+        setInterval(updateAge, 1000);
+        updateAge();
+
+        // Letter content
+        var letterContent = `
+My Dearest Chen Yong Lyng,
+
+On this special day, I want to pour my heart out and tell you how incredibly lucky I am to have you in my life. Your smile has this magical way of turning even the gloomiest days into something beautiful. Every moment with you feels like a precious gift that I never want to take for granted.
+
+Remember when we first met? That's when I realized how amazing you are. Your gorgeous face always makes me smile. You're not just my crush; you're my best friend, my partner in crime, and my greatest adventure.
+
+I promise to always be there for you, to support your dreams, and to love you with all my heart. You deserve the world and more, and I'll spend every day trying to make you as happy as you make me.
+
+May this year bring you endless joy, success in all your endeavors, and may all your dreams come true. Thank you for being you - perfectly, wonderfully, beautifully you.
+
+With all my love,
+Zen Zhe
+        `;
+
+        // Typing effect automatically on page load
+        window.onload = function () {
+            var letterText = document.getElementById("letterText");
+            var i = 0;
+            function typeWriter() {
+                if (i < letterContent.length) {
+                    letterText.innerHTML += letterContent.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 20);
+                }
+            }
+            typeWriter();
+        };
+
+        // Floating hearts
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (10 + Math.random() * 30) + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+            heart.innerHTML = '❤️';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHearts, 400);
+    </script>
+
+</body>
+
+</html>
